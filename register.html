@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Register - FreshCart</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="register">
+  <div id="site-nav"></div>
+  <main class="page">
+    <section class="auth-card">
+      <h2>Create account</h2>
+      <p class="sub">Save your cart and track every order.</p>
+      <form id="register-form">
+        <label>Display name
+          <input type="text" name="display_name" required />
+        </label>
+        <label>Email
+          <input type="email" name="email" required />
+        </label>
+        <label>Password
+          <input type="password" name="password" required />
+        </label>
+        <label>Confirm password
+          <input type="password" name="password_confirm" required />
+        </label>
+        <p class="form-hint">Password must be at least 8 characters.</p>
+        <button class="btn primary" type="submit">Register</button>
+      </form>
+      <p class="helper">Already a member? <a href="login.html">Login</a>.</p>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+
+  <script src="assets/javascript/app.js"></script>
+  <script src="assets/javascript/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Enquiry - FreshCart</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="enquiry">
+  <div id="site-nav"></div>
+  <main class="page">
+    <section class="auth-card">
+      <h2>Contact us</h2>
+      <p class="sub">Send a question and we will reply soon.</p>
+      <form id="enquiry-form">
+        <label>Name
+          <input type="text" name="name" required />
+        </label>
+        <label>Email
+          <input type="email" name="email" required />
+        </label>
+        <label>Topic
+          <select name="topic" required>
+            <option value="Order">Order</option>
+            <option value="Product">Product</option>
+            <option value="Delivery">Delivery</option>
+            <option value="Other">Other</option>
+          </select>
+        </label>
+        <label>Message
+          <textarea name="message" rows="4" required></textarea>
+        </label>
+        <button class="btn primary" type="submit">Send enquiry</button>
+      </form>
+      <div id="enquiry-success" class="success-message hidden">
+        <h3>Thanks for reaching out</h3>
+        <p>Your message is saved. Our team will follow up shortly.</p>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+
+  <script src="assets/javascript/app.js"></script>
+  <script src="assets/javascript/enquiry.js"></script>
+</body>
+</html>

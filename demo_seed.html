@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FreshCart Demo Seeder</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div id="site-nav"></div>
+
+  <main class="page">
+    <section class="auth-card" style="max-width:860px;">
+      <h2>Demo data seeder</h2>
+      <p class="sub">Use this page to populate localStorage with sample users, orders, and enquiries so the admin dashboard has something to show.</p>
+
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <button class="btn primary" id="seed-all" type="button">Seed everything</button>
+        <button class="btn" id="seed-orders" type="button">Seed orders only</button>
+        <button class="btn" id="seed-enquiries" type="button">Seed enquiries only</button>
+        <button class="btn" id="wipe" type="button">Wipe demo data</button>
+      </div>
+
+      <hr style="margin:18px 0;opacity:.25;" />
+
+      <div class="muted" style="line-height:1.7;">
+        <div><strong>What this does:</strong> writes to these keys in localStorage:</div>
+        <ul>
+          <li><code>users</code> and <code>session</code></li>
+          <li><code>orders</code></li>
+          <li><code>enquiries</code></li>
+        </ul>
+        <div><strong>Next steps:</strong></div>
+        <ol>
+          <li>Open <code>index.html</code> to browse products (from <code>assets/csv/grocery_demo_en.csv</code>).</li>
+          <li>Open <code>admin/admin_login.html</code> and log in with <code>admin / admin123</code>.</li>
+          <li>Go to the dashboard and you will see seeded orders and enquiries.</li>
+        </ol>
+      </div>
+
+      <div id="seed-status" class="empty-state" style="margin-top:14px;">Ready.</div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/javascript/app.js"></script>
+  <script src="assets/javascript/orders.js"></script>
+  <script src="assets/javascript/enquiry.js"></script>
+  <script>
+    (function () {
+      const statusEl = document.getElementById('seed-status');
+
+      function setStatus(text) {
+        statusEl.textContent = text;
+      }
+
+      function writeJSON(key, value) {
+        localStorage.setItem(key, JSON.stringify(value));
+      }
+
+      function seedUsers() {
+        const users = [
+          {
+            user_id: 'u_demo_1',
+            email: 'member@example.com',
+            password: 'demo1234',
+            display_name: 'Demo Member',
+            created_at: new Date(Date.now() - 86400000 * 7).toISOString(),
+          },
+        ];
+        writeJSON('users', users);
+        writeJSON('session', { logged_in_user_id: 'u_demo_1' });
+      }
+
+      function seedOrders() {
+        const now = Date.now();
+        const orders = [
+          {
+            order_id: 'ord_' + (now - 100000),
+            created_at: new Date(now - 86400000 * 2).toISOString(),
+            checkout_type: 'member',
+            user_id: 'u_demo_1',
+            guest_email: null,
+            items: [
+              { name: 'Organic Bananas', qty: 2, price: 1.49 },
+              { name: 'Greek Yogurt', qty: 1, price: 3.49 },
+            ],
+            subtotal: 6.47,
+            total: 10.47,
+            payment_status: 'mock_success',
+            order_status: 'processing',
+            ip: '203.0.113.10',
+          },
+          {
+            order_id: 'ord_' + (now - 50000),
+            created_at: new Date(now - 86400000).toISOString(),
+            checkout_type: 'guest',
+            user_id: null,
+            guest_email: 'guest@example.com',
+            items: [
+              { name: 'Sourdough Bread', qty: 1, price: 4.5 },
+              { name: 'Sparkling Water', qty: 6, price: 0.99 },
+            ],
+            subtotal: 10.44,
+            total: 14.44,
+            payment_status: 'mock_success',
+            order_status: 'pending',
+            ip: '203.0.113.24',
+          },
+        ];
+        writeJSON('orders', orders);
+      }
+
+      function seedEnquiries() {
+        const now = Date.now();
+        const enquiries = [
+          {
+            enquiry_id: 'enq_' + (now - 33333),
+            created_at: new Date(now - 86400000 * 3).toISOString(),
+            name: 'Chris',
+            email: 'chris@example.com',
+            topic: 'Delivery time',
+            message: 'How long does delivery take for pantry items?',
+          },
+          {
+            enquiry_id: 'enq_' + (now - 22222),
+            created_at: new Date(now - 86400000).toISOString(),
+            name: 'Aisha',
+            email: 'aisha@example.com',
+            topic: 'Membership',
+            message: 'Can I save multiple addresses in my account?',
+          },
+        ];
+        writeJSON('enquiries', enquiries);
+      }
+
+      function wipe() {
+        ['users','session','orders','enquiries','guest_cart'].forEach((k) => localStorage.removeItem(k));
+        setStatus('Cleared users, session, orders, enquiries, and guest_cart.');
+      }
+
+      document.getElementById('seed-all').addEventListener('click', () => {
+        seedUsers();
+        seedOrders();
+        seedEnquiries();
+        setStatus('Seeded users + session + orders + enquiries. Now open the admin dashboard.');
+      });
+
+      document.getElementById('seed-orders').addEventListener('click', () => {
+        seedOrders();
+        setStatus('Seeded orders.');
+      });
+
+      document.getElementById('seed-enquiries').addEventListener('click', () => {
+        seedEnquiries();
+        setStatus('Seeded enquiries.');
+      });
+
+      document.getElementById('wipe').addEventListener('click', wipe);
+
+      // Load nav/footer
+      document.addEventListener('DOMContentLoaded', () => {
+        if (window.App && App.loadPartials) App.loadPartials();
+      });
+    })();
+  </script>
+</body>
+</html>

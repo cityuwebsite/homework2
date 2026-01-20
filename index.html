@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FreshCart Market</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="index">
+  <div id="site-nav"></div>
+  <main class="page">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">FreshCart Grocery Demo</p>
+        <h1>Everyday essentials, thoughtfully curated.</h1>
+        <p class="sub">Browse seasonal produce and pantry staples with fast filters and clean checkout.</p>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-inner">
+          <p class="hero-kicker">New arrivals</p>
+          <h3>Market Picks</h3>
+          <p class="hero-note">Discover what is in season this week.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <div class="search-wrap">
+        <input id="search-input" type="search" placeholder="Search products, tags, or descriptions" />
+      </div>
+      <div class="filters" id="category-filters"></div>
+    </section>
+
+    <section>
+      <div id="product-grid" class="product-grid"></div>
+      <div id="product-empty" class="empty-state hidden">No products match your filters.</div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+
+  <script src="assets/javascript/app.js"></script>
+  <script src="assets/javascript/csv_loader.js"></script>
+  <script src="assets/javascript/cart.js"></script>
+  <script src="assets/javascript/auth.js"></script>
+  <script src="assets/javascript/orders.js"></script>
+  <script src="assets/javascript/ui.js"></script>
+</body>
+</html>

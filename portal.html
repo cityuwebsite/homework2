@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Member Portal - FreshCart</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="portal">
+  <div id="site-nav"></div>
+  <main class="page">
+    <section class="portal">
+      <div class="portal-header">
+        <h2>Member portal</h2>
+        <p class="sub">Manage your orders and saved cart.</p>
+      </div>
+      <div class="portal-grid">
+        <div class="portal-card">
+          <h3>My orders</h3>
+          <div id="portal-orders" class="portal-list"></div>
+          <div id="portal-orders-empty" class="empty-state hidden">No orders yet.</div>
+        </div>
+        <div class="portal-card">
+          <h3>Saved cart</h3>
+          <div id="portal-cart" class="portal-list"></div>
+          <div id="portal-cart-empty" class="empty-state hidden">No saved cart.</div>
+        </div>
+        <div class="portal-card">
+          <h3>Account</h3>
+          <div id="portal-account" class="portal-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+
+  <script src="assets/javascript/app.js"></script>
+  <script src="assets/javascript/csv_loader.js"></script>
+  <script src="assets/javascript/cart.js"></script>
+  <script src="assets/javascript/auth.js"></script>
+  <script src="assets/javascript/orders.js"></script>
+  <script src="assets/javascript/ui.js"></script>
+</body>
+</html>

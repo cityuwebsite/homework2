@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cart - FreshCart</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="cart">
+  <div id="site-nav"></div>
+  <main class="page">
+    <section class="cart-section">
+      <h2>Your Cart</h2>
+      <div id="cart-list" class="cart-list"></div>
+      <div id="cart-empty" class="empty-state hidden">Your cart is empty.</div>
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <strong id="cart-subtotal">$0.00</strong>
+        </div>
+        <a class="btn primary" href="checkout.html">Go to checkout</a>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+
+  <script src="assets/javascript/app.js"></script>
+  <script src="assets/javascript/csv_loader.js"></script>
+  <script src="assets/javascript/cart.js"></script>
+  <script src="assets/javascript/auth.js"></script>
+  <script src="assets/javascript/orders.js"></script>
+  <script src="assets/javascript/ui.js"></script>
+</body>
+</html>

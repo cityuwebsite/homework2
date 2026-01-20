@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout - FreshCart</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="checkout">
+  <div id="site-nav"></div>
+  <main class="page">
+    <section class="checkout">
+      <div class="checkout-form">
+        <h2>Checkout</h2>
+        <form id="checkout-form">
+          <div class="form-section">
+            <h3>Contact</h3>
+            <label>Email
+              <input type="email" name="email" required />
+            </label>
+          </div>
+          <div class="form-section">
+            <h3>Delivery</h3>
+            <label>Full name
+              <input type="text" name="name" />
+            </label>
+            <label>Phone
+              <input type="tel" name="phone" />
+            </label>
+            <label>Address
+              <input type="text" name="address" />
+            </label>
+          </div>
+          <div class="form-section">
+            <h3>Payment (Mock)</h3>
+            <label>Card number
+              <input type="text" name="card" placeholder="4242 4242 4242 4242" required />
+            </label>
+            <div class="form-row">
+              <label>Expiry
+                <input type="text" name="expiry" placeholder="MM/YY" required />
+              </label>
+              <label>CVC
+                <input type="text" name="cvc" placeholder="CVC" required />
+              </label>
+            </div>
+          </div>
+          <button class="btn primary" type="submit" id="pay-button">Pay now</button>
+        </form>
+        <div id="checkout-success" class="success-message hidden">
+          <h3>Payment successful!</h3>
+          <p>Your order is confirmed. A receipt has been sent to your email.</p>
+          <a class="btn" href="portal.html">View your orders</a>
+        </div>
+      </div>
+      <aside class="checkout-summary">
+        <h3>Order summary</h3>
+        <div id="summary-items" class="summary-items"></div>
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <strong id="summary-subtotal">$0.00</strong>
+        </div>
+        <div class="summary-row">
+          <span>Tax</span>
+          <strong id="summary-tax">$0.00</strong>
+        </div>
+        <div class="summary-row">
+          <span>Shipping</span>
+          <strong id="summary-shipping">$0.00</strong>
+        </div>
+        <div class="summary-row total">
+          <span>Total</span>
+          <strong id="summary-total">$0.00</strong>
+        </div>
+      </aside>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+
+  <script src="assets/javascript/app.js"></script>
+  <script src="assets/javascript/csv_loader.js"></script>
+  <script src="assets/javascript/cart.js"></script>
+  <script src="assets/javascript/auth.js"></script>
+  <script src="assets/javascript/orders.js"></script>
+  <script src="assets/javascript/ui.js"></script>
+</body>
+</html>
